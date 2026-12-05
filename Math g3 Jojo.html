@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primary 3 Mathematics Quiz (Multiple Choice) - IMPROVE CLASS</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #dbeafe;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background: var(--bg); color: var(--text); margin: 0; padding: 16px; }
+  .container { max-width: 820px; margin: 0 auto; background: var(--card); border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 20px 24px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 1.45rem; }
+  header p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+  .badge-credit { display: inline-block; margin-top: 10px; background: rgba(255,255,255,0.18); padding: 4px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.3px; }
+  .status-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #e2e8f0; font-weight: 600; font-size: 0.92rem; flex-wrap: wrap; gap: 8px; }
+  .progress-wrap { width: 100%; height: 8px; background: #cbd5e1; }
+  .progress-bar { height: 100%; background: #2563eb; width: 0%; transition: width 0.3s ease; }
+  .quiz-body { padding: 24px; }
+  .section-tag { display: inline-block; background: var(--primary-light); color: var(--primary); font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
+  .question-text { font-size: 1.15rem; line-height: 1.65; margin-bottom: 20px; font-weight: 500; }
+  .blank-line { display: inline-block; min-width: 110px; border-bottom: 2.5px solid #1e40af; color: #1e40af; font-weight: 700; text-align: center; padding: 0 8px; }
+  .blank-line.correct-fill { border-color: var(--success); color: var(--success); }
+  .blank-line.wrong-fill { border-color: var(--danger); color: var(--danger); }
+  .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 600px) { .options-grid { grid-template-columns: 1fr 1fr; } }
+  .option-btn { text-align: left; padding: 14px 16px; border: 2px solid #cbd5e1; border-radius: 10px; background: #fff; font-size: 1rem; cursor: pointer; transition: all 0.15s; font-weight: 500; color: var(--text); }
+  .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); font-weight: 700; }
+  .option-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); font-weight: 700; }
+  .feedback-box { margin-top: 18px; padding: 16px; border-radius: 10px; display: none; line-height: 1.55; }
+  .feedback-box.correct { display: block; background: var(--success-bg); border-left: 5px solid var(--success); color: #14532d; }
+  .feedback-box.wrong { display: block; background: var(--danger-bg); border-left: 5px solid var(--danger); color: #7f1d1d; }
+  .controls { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; gap: 10px; flex-wrap: wrap; }
+  .btn { padding: 11px 20px; border: none; border-radius: 8px; font-size: 0.98rem; font-weight: 600; cursor: pointer; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary { background: #64748b; color: #fff; }
+  .btn-secondary:hover { background: #475569; }
+  .summary-box { text-align: center; padding: 20px 10px; display: none; }
+  .score-circle { width: 130px; height: 130px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0 auto 16px; font-weight: 800; font-size: 1.8rem; border: 5px solid var(--primary); }
+  footer { text-align: center; padding: 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Primary 3 Mathematics — Summative Assessment 1 Practice</h1>
+    <p>Mode: Multiple Choice (64 Questions • Randomized Every Restart)</p>
+    <div class="badge-credit">Maked by Sujato Andika Nanda</div>
+  </header>
+
+  <div class="status-bar">
+    <span id="q-counter">Question 1 of 64</span>
+    <span id="score-display">Score: 0 | Correct: 0 | Wrong: 0</span>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <div class="quiz-body" id="quiz-screen">
+    <div class="section-tag" id="section-tag">Topic</div>
+    <div class="question-text" id="question-text"></div>
+    <div class="options-grid" id="options-grid"></div>
+    <div class="feedback-box" id="feedback-box"></div>
+    <div class="controls">
+      <button class="btn btn-secondary" onclick="restartQuiz()">↻ Restart & Shuffle</button>
+      <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" style="display:none;">Next Question →</button>
+    </div>
+  </div>
+
+  <div class="quiz-body summary-box" id="summary-screen">
+    <h2>Quiz Completed!</h2>
+    <div class="score-circle" id="final-percent">0%</div>
+    <p id="final-stats" style="font-size:1.1rem; font-weight:600;"></p>
+    <p style="color:#475569; margin-bottom:22px;">Click below to reshuffle all 64 questions and options for another practice round.</p>
+    <button class="btn btn-primary" onclick="restartQuiz()">↻ Restart Quiz (New Random Order)</button>
+  </div>
+
+  <footer>IMPROVE CLASS • Maked by Sujato Andika Nanda</footer>
+</div>
+
+<script>
+const rawQuestions = [
+  // 1. Write in words (3)
+  { cat: "1. Money in Words", q: "Write $2.45 in words: <u>_______</u>.", a: "two dollars and forty-five cents", opts: ["two dollars and forty-five cents", "twenty-four dollars and five cents", "two hundred forty-five dollars", "two dollars and fifty-four cents"], exp: "The number before the dot ($2) is dollars, and the two digits after the dot (.45) are cents: two dollars and forty-five cents." },
+  { cat: "1. Money in Words", q: "Write $34.80 in words: <u>_______</u>.", a: "thirty-four dollars and eighty cents", opts: ["thirty-four dollars and eighty cents", "thirty-four dollars and eight cents", "three hundred forty-eight cents", "forty-three dollars and eighty cents"], exp: "$34 represents thirty-four dollars, and .80 represents eighty cents." },
+  { cat: "1. Money in Words", q: "Write 75¢ in words: <u>_______</u>.", a: "seventy-five cents", opts: ["seventy-five cents", "seventy-five dollars", "seven dollars and five cents", "fifty-seven cents"], exp: "The ¢ symbol stands for cents, so 75¢ is written as seventy-five cents." },
+
+  // 2. Write in numerals (3)
+  { cat: "2. Money in Numerals", q: "Write 'Nineteen cents' in numerals: <u>_______</u>.", a: "19¢", opts: ["19¢", "$19", "$1.90", "91¢"], exp: "Nineteen cents is written as 19¢ (or $0.19)." },
+  { cat: "2. Money in Numerals", q: "Write 'Four dollars and sixty-five cents' in numerals: <u>_______</u>.", a: "$4.65", opts: ["$4.65", "$46.50", "$4.06", "$65.04"], exp: "4 dollars goes before the decimal point and 65 cents goes after: $4.65." },
+  { cat: "2. Money in Numerals", q: "Write 'Twenty-eight dollars and ninety cents' in numerals: <u>_______</u>.", a: "$28.90", opts: ["$28.90", "$28.09", "$289.00", "$90.28"], exp: "28 dollars and 90 cents is written as $28.90." },
+
+  // 3. Write amount in cents only (4)
+  { cat: "3. Convert to Cents", q: "Write $0.68 in cents only: <u>_______</u>.", a: "68¢", opts: ["68¢", "680¢", "6.8¢", "608¢"], exp: "$1 = 100¢, so $0.68 = 68¢." },
+  { cat: "3. Convert to Cents", q: "Write $7.35 in cents only: <u>_______</u>.", a: "735¢", opts: ["735¢", "73.5¢", "7035¢", "7350¢"], exp: "$7 = 700¢. Add 35¢ to get 700¢ + 35¢ = 735¢." },
+  { cat: "3. Convert to Cents", q: "Write $4.92 in cents only: <u>_______</u>.", a: "492¢", opts: ["492¢", "4920¢", "4092¢", "924¢"], exp: "$4 = 400¢. Add 92¢ to get 492¢." },
+  { cat: "3. Convert to Cents", q: "Write $16.50 in cents only: <u>_______</u>.", a: "1650¢", opts: ["1650¢", "165¢", "1605¢", "16500¢"], exp: "$16 = 1600¢. Add 50¢ to get 1650¢." },
+
+  // 4. Write amount in dollars and cents (4)
+  { cat: "4. Convert to Dollars & Cents", q: "Write 1205¢ in dollars and cents: <u>_______</u>.", a: "$12.05", opts: ["$12.05", "$12.50", "$1.25", "$120.50"], exp: "1200¢ = $12, plus 5¢ = $12.05." },
+  { cat: "4. Convert to Dollars & Cents", q: "Write 640¢ in dollars and cents: <u>_______</u>.", a: "$6.40", opts: ["$6.40", "$64.00", "$6.04", "$0.64"], exp: "600¢ = $6, plus 40¢ = $6.40." },
+  { cat: "4. Convert to Dollars & Cents", q: "Write 489¢ in dollars and cents: <u>_______</u>.", a: "$4.89", opts: ["$4.89", "$48.90", "$4.98", "$0.48"], exp: "400¢ = $4, plus 89¢ = $4.89." },
+  { cat: "4. Convert to Dollars & Cents", q: "Write 85¢ in dollars and cents: <u>_______</u>.", a: "$0.85", opts: ["$0.85", "$8.50", "$85.00", "$0.08"], exp: "85¢ is less than 100¢ ($1), so it is $0.85." },
+
+  // 5. Number bonds for money (6)
+  { cat: "5. Money Number Bonds", q: "Complete the number bond: $6.35 = <u>_______</u> + 35¢", a: "$6", opts: ["$6", "$60", "$63", "$5"], exp: "$6.35 splits into $6 (dollars) and 35¢ (cents)." },
+  { cat: "5. Money Number Bonds", q: "Complete the number bond: $74.25 = $74 + <u>_______</u>", a: "25¢", opts: ["25¢", "250¢", "2¢", "74¢"], exp: "$74.25 splits into $74 and 25¢." },
+  { cat: "5. Money Number Bonds", q: "Complete the number bond: $50.08 = $50 + <u>_______</u>", a: "8¢", opts: ["8¢", "80¢", "58¢", "18¢"], exp: "The .08 after the decimal point equals 8 cents (8¢)." },
+  { cat: "5. Money Number Bonds", q: "Complete the number bond: $15.70 = $15 + <u>_______</u>", a: "70¢", opts: ["70¢", "7¢", "700¢", "17¢"], exp: "$15.70 consists of $15 and 70¢." },
+  { cat: "5. Money Number Bonds", q: "Complete the number bond: <u>_______</u> = $42 + 60¢", a: "$42.60", opts: ["$42.60", "$42.06", "$48.00", "$60.42"], exp: "Combining $42 and 60¢ gives $42.60." },
+  { cat: "5. Money Number Bonds", q: "Complete the number bond: $25.40 = $24 + <u>_______</u>", a: "140¢", opts: ["140¢", "40¢", "100¢", "240¢"], exp: "$25.40 - $24 = $1.40, which is equal to 140¢." },
+
+  // 6. Find values of money addition/subtraction (10)
+  { cat: "6. Money Operations", q: "$23.40 + $15.25 = <u>_______</u>", a: "$38.65", opts: ["$38.65", "$38.55", "$37.65", "$39.65"], exp: "$23 + $15 = $38, and 40¢ + 25¢ = 65¢. Total = $38.65." },
+  { cat: "6. Money Operations", q: "$19.40 - $6.70 = <u>_______</u>", a: "$12.70", opts: ["$12.70", "$13.70", "$12.30", "$13.30"], exp: "$19.40 - $6.70: regroup $1 as 100¢ -> 140¢ - 70¢ = 70¢; $18 - $6 = $12 -> $12.70." },
+  { cat: "6. Money Operations", q: "$25.30 - $12.80 = <u>_______</u>", a: "$12.50", opts: ["$12.50", "$13.50", "$12.70", "$13.70"], exp: "Regroup $1: 130¢ - 80¢ = 50¢; $24 - $12 = $12. Answer: $12.50." },
+  { cat: "6. Money Operations", q: "$31.80 - $14.50 = <u>_______</u>", a: "$17.30", opts: ["$17.30", "$18.30", "$16.30", "$17.50"], exp: "$31 - $14 = $17, and 80¢ - 50¢ = 30¢ -> $17.30." },
+  { cat: "6. Money Operations", q: "$6.40 - 85¢ = <u>_______</u>", a: "$5.55", opts: ["$5.55", "$5.65", "$6.25", "$5.45"], exp: "85¢ = $0.85. $6.40 - $0.85 = $5.55." },
+  { cat: "6. Money Operations", q: "$18.75 + $8.65 = <u>_______</u>", a: "$27.40", opts: ["$27.40", "$26.40", "$27.30", "$26.30"], exp: "75¢ + 65¢ = 140¢ ($1.40). $18 + $8 + $1.40 = $27.40." },
+  { cat: "6. Money Operations", q: "$32.20 - $11.60 = <u>_______</u>", a: "$20.60", opts: ["$20.60", "$21.60", "$20.40", "$21.40"], exp: "120¢ - 60¢ = 60¢; $31 - $11 = $20 -> $20.60." },
+  { cat: "6. Money Operations", q: "$42.50 - $15.90 = <u>_______</u>", a: "$26.60", opts: ["$26.60", "$27.60", "$26.40", "$27.40"], exp: "150¢ - 90¢ = 60¢; $41 - $15 = $26 -> $26.60." },
+  { cat: "6. Money Operations", q: "$50.20 - $34.60 = <u>_______</u>", a: "$15.60", opts: ["$15.60", "$16.60", "$15.40", "$16.40"], exp: "120¢ - 60¢ = 60¢; $49 - $34 = $15 -> $15.60." },
+  { cat: "6. Money Operations", q: "$5 - 65¢ = <u>_______</u>", a: "$4.35", opts: ["$4.35", "$4.45", "$5.35", "$3.35"], exp: "$5.00 - $0.65 = $4.35." },
+
+  // 7. Write lengths in centimetres (2)
+  { cat: "7. Length in Centimetres", q: "Write 6 m 45 cm in centimetres: <u>_______</u>.", a: "645 cm", opts: ["645 cm", "6045 cm", "64.5 cm", "6450 cm"], exp: "1 m = 100 cm, so 6 m = 600 cm. 600 cm + 45 cm = 645 cm." },
+  { cat: "7. Length in Centimetres", q: "Write 8 m 7 cm in centimetres: <u>_______</u>.", a: "807 cm", opts: ["807 cm", "87 cm", "870 cm", "8007 cm"], exp: "8 m = 800 cm. 800 cm + 7 cm = 807 cm (not 87 cm)." },
+
+  // 8. Write in metres (4)
+  { cat: "8. Length in Metres", q: "Write 7 km in metres: <u>_______</u>.", a: "7000 m", opts: ["7000 m", "700 m", "70 m", "70000 m"], exp: "1 km = 1000 m, so 7 km = 7 × 1000 m = 7000 m." },
+  { cat: "8. Length in Metres", q: "Write 3 km 48 m in metres: <u>_______</u>.", a: "3048 m", opts: ["3048 m", "348 m", "3480 m", "30048 m"], exp: "3 km = 3000 m. 3000 m + 48 m = 3048 m." },
+  { cat: "8. Length in Metres", q: "Write 4 km 92 m in metres: <u>_______</u>.", a: "4092 m", opts: ["4092 m", "492 m", "4920 m", "40092 m"], exp: "4 km = 4000 m. 4000 m + 92 m = 4092 m." },
+  { cat: "8. Length in Metres", q: "Write 6 km 5 m in metres: <u>_______</u>.", a: "6005 m", opts: ["6005 m", "650 m", "605 m", "6500 m"], exp: "6 km = 6000 m. 6000 m + 5 m = 6005 m." },
+
+  // 9. Write in kilometres and metres (6)
+  { cat: "9. Kilometres and Metres", q: "2045 m = <u>_______</u>", a: "2 km 45 m", opts: ["2 km 45 m", "20 km 45 m", "2 km 450 m", "2 km 4 m"], exp: "2000 m = 2 km, leaving 45 m -> 2 km 45 m." },
+  { cat: "9. Kilometres and Metres", q: "9400 m = <u>_______</u>", a: "9 km 400 m", opts: ["9 km 400 m", "94 km 0 m", "9 km 40 m", "9 km 4 m"], exp: "9000 m = 9 km, leaving 400 m -> 9 km 400 m." },
+  { cat: "9. Kilometres and Metres", q: "12 km 700 m - 5 km 90 m = <u>_______</u>", a: "7 km 610 m", opts: ["7 km 610 m", "7 km 690 m", "7 km 10 m", "6 km 610 m"], exp: "12 km - 5 km = 7 km, and 700 m - 90 m = 610 m -> 7 km 610 m." },
+  { cat: "9. Kilometres and Metres", q: "5260 m = <u>_______</u>", a: "5 km 260 m", opts: ["5 km 260 m", "52 km 60 m", "5 km 26 m", "526 km 0 m"], exp: "5000 m = 5 km, plus 260 m -> 5 km 260 m." },
+  { cat: "9. Kilometres and Metres", q: "3085 m = <u>_______</u>", a: "3 km 85 m", opts: ["3 km 85 m", "30 km 85 m", "3 km 850 m", "3 km 8 m"], exp: "3000 m = 3 km, plus 85 m -> 3 km 85 m." },
+  { cat: "9. Kilometres and Metres", q: "1 km 60 m - 420 m = <u>_______</u>", a: "640 m", opts: ["640 m", "1 km 360 m", "540 m", "740 m"], exp: "1 km 60 m = 1060 m. 1060 m - 420 m = 640 m (0 km 640 m)." },
+
+  // 10. Mass in kg and g (12)
+  { cat: "10. Mass (kg & g)", q: "2 kg 450 g = <u>_______</u> g", a: "2450", opts: ["2450", "245", "2045", "24500"], exp: "1 kg = 1000 g. 2000 g + 450 g = 2450 g." },
+  { cat: "10. Mass (kg & g)", q: "<u>_______</u> = 3090 g", a: "3 kg 90 g", opts: ["3 kg 90 g", "3 kg 900 g", "30 kg 90 g", "3 kg 9 g"], exp: "3000 g = 3 kg, plus 90 g -> 3 kg 90 g." },
+  { cat: "10. Mass (kg & g)", q: "1400 g + <u>_______</u> g = 2 kg", a: "600", opts: ["600", "400", "1600", "500"], exp: "2 kg = 2000 g. 2000 g - 1400 g = 600 g." },
+  { cat: "10. Mass (kg & g)", q: "2 kg 350 g + 3 kg = <u>_______</u>", a: "5 kg 350 g", opts: ["5 kg 350 g", "5 kg 353 g", "2 kg 353 g", "6 kg 350 g"], exp: "Add the kilograms: 2 kg + 3 kg = 5 kg, keeping 350 g -> 5 kg 350 g." },
+  { cat: "10. Mass (kg & g)", q: "4 kg 720 g - 1 kg 310 g = <u>_______</u>", a: "3 kg 410 g", opts: ["3 kg 410 g", "3 kg 420 g", "2 kg 410 g", "3 kg 310 g"], exp: "4 kg - 1 kg = 3 kg, and 720 g - 310 g = 410 g -> 3 kg 410 g." },
+  { cat: "10. Mass (kg & g)", q: "4 kg 200 g = 3 kg + <u>_______</u> g", a: "1200", opts: ["1200", "200", "1000", "2200"], exp: "4 kg 200 g = 4200 g. Subtract 3 kg (3000 g) to get 1200 g." },
+  { cat: "10. Mass (kg & g)", q: "3400 g = <u>_______</u>", a: "3 kg 400 g", opts: ["3 kg 400 g", "34 kg 0 g", "3 kg 40 g", "3 kg 4 g"], exp: "3000 g = 3 kg, plus 400 g -> 3 kg 400 g." },
+  { cat: "10. Mass (kg & g)", q: "4060 g = <u>_______</u>", a: "4 kg 60 g", opts: ["4 kg 60 g", "4 kg 600 g", "40 kg 60 g", "4 kg 6 g"], exp: "4000 g = 4 kg, plus 60 g -> 4 kg 60 g." },
+  { cat: "10. Mass (kg & g)", q: "1 kg 450 g + <u>_______</u> g = 2 kg", a: "550", opts: ["550", "450", "650", "1550"], exp: "2 kg = 2000 g. 2000 g - 1450 g = 550 g." },
+  { cat: "10. Mass (kg & g)", q: "3 kg 60 g + 800 g = <u>_______</u>", a: "3 kg 860 g", opts: ["3 kg 860 g", "3 kg 140 g", "4 kg 400 g", "3 kg 806 g"], exp: "60 g + 800 g = 860 g, so 3 kg 60 g + 800 g = 3 kg 860 g." },
+  { cat: "10. Mass (kg & g)", q: "4 kg 300 g - 1 kg 600 g = <u>_______</u>", a: "2 kg 700 g", opts: ["2 kg 700 g", "3 kg 700 g", "2 kg 300 g", "3 kg 300 g"], exp: "4300 g - 1600 g = 2700 g = 2 kg 700 g." },
+  { cat: "10. Mass (kg & g)", q: "2 kg 350 g = 3 kg - <u>_______</u> g", a: "650", opts: ["650", "350", "750", "550"], exp: "3 kg = 3000 g. 3000 g - 2350 g = 650 g." },
+
+  // 11. Volume in l and ml (10)
+  { cat: "11. Volume (l & ml)", q: "7025 ml = <u>_______</u>", a: "7 l 25 ml", opts: ["7 l 25 ml", "70 l 25 ml", "7 l 250 ml", "7 l 2 ml"], exp: "1 l = 1000 ml. 7000 ml = 7 l, plus 25 ml -> 7 l 25 ml." },
+  { cat: "11. Volume (l & ml)", q: "3 l 80 ml = <u>_______</u> ml", a: "3080", opts: ["3080", "380", "3800", "3008"], exp: "3 l = 3000 ml. 3000 ml + 80 ml = 3080 ml." },
+  { cat: "11. Volume (l & ml)", q: "450 ml + <u>_______</u> ml = 1 l", a: "550", opts: ["550", "450", "650", "1550"], exp: "1 l = 1000 ml. 1000 ml - 450 ml = 550 ml." },
+  { cat: "11. Volume (l & ml)", q: "1 l - 350 ml = <u>_______</u> ml", a: "650", opts: ["650", "750", "550", "350"], exp: "1000 ml - 350 ml = 650 ml." },
+  { cat: "11. Volume (l & ml)", q: "2 l 450 ml + 1 l 550 ml = <u>_______</u> l", a: "4", opts: ["4", "3", "5", "4000"], exp: "450 ml + 550 ml = 1000 ml = 1 l. 2 l + 1 l + 1 l = 4 l." },
+  { cat: "11. Volume (l & ml)", q: "<u>_______</u> ml = 6 l 320 ml", a: "6320", opts: ["6320", "632", "6032", "63200"], exp: "6 l = 6000 ml. 6000 ml + 320 ml = 6320 ml." },
+  { cat: "11. Volume (l & ml)", q: "4 l 690 ml = <u>_______</u> ml", a: "4690", opts: ["4690", "469", "4069", "46900"], exp: "4000 ml + 690 ml = 4690 ml." },
+  { cat: "11. Volume (l & ml)", q: "720 ml + <u>_______</u> ml = 1 l", a: "280", opts: ["280", "380", "180", "220"], exp: "1000 ml - 720 ml = 280 ml." },
+  { cat: "11. Volume (l & ml)", q: "1 l - 940 ml = <u>_______</u> ml", a: "60", opts: ["60", "160", "40", "940"], exp: "1000 ml - 940 ml = 60 ml." },
+  { cat: "11. Volume (l & ml)", q: "4 l 850 ml = 3 l + <u>_______</u> l 850 ml", a: "1", opts: ["1", "2", "4", "1000"], exp: "4 l 850 ml - 3 l = 1 l 850 ml." },
+
+  // 12. Estimate units (3)
+  { cat: "12. Unit Estimation", q: "The mass of a bag of rice is about 5 <u>_______</u> because kg is the common unit for heavy groceries.", a: "kg", opts: ["kg", "g", "ml", "cm"], exp: "A bag of rice is heavy, so 5 kg (5000 g) is reasonable; 5 g is lighter than a coin." },
+  { cat: "12. Unit Estimation", q: "The length of a pencil case is about 22 <u>_______</u> because cm is used for small classroom objects.", a: "cm", opts: ["cm", "m", "km", "kg"], exp: "22 cm is the realistic length of a pencil case; 22 m is longer than a bus." },
+  { cat: "12. Unit Estimation", q: "The volume of a large water pitcher is about 2 <u>_______</u> because litres measure larger liquid containers.", a: "l", opts: ["l", "ml", "g", "m"], exp: "A pitcher holds about 2 litres (2000 ml); 2 ml is only a few drops of water." },
+
+  // B. Essay / Word Problems (4)
+  { cat: "B. Word Problem (13)", q: "Liam earned $9.50 washing cars. Noah earned $3.80 less than Liam. Altogether they earned <u>_______</u>.", a: "$15.20", opts: ["$15.20", "$13.30", "$5.70", "$14.20"], exp: "Step 1: Noah = $9.50 - $3.80 = $5.70. Step 2: Total = $9.50 + $5.70 = $15.20." },
+  { cat: "B. Word Problem (14)", q: "A jacket costs $74.50 with a $18.75 discount (Sale price = $55.75). If Maya has $55, can she afford it? <u>_______</u>.", a: "No, she cannot afford the jacket", opts: ["No, she cannot afford the jacket", "Yes, she has enough money", "Yes, she gets $0.75 change", "No, the sale price is $93.25"], exp: "Sale price = $74.50 - $18.75 = $55.75. Since $55 is less than $55.75, Maya is $0.75 short and cannot afford it." },
+  { cat: "B. Word Problem (15)", q: "A crate and apples weigh 42 kg. The empty crate is 5 kg, and 14 kg of apples are rotten. Fresh apples = <u>_______</u>.", a: "23 kg", opts: ["23 kg", "37 kg", "28 kg", "19 kg"], exp: "Total apples = 42 kg - 5 kg = 37 kg. Fresh apples = 37 kg - 14 kg = 23 kg." },
+  { cat: "B. Word Problem (16)", q: "A 6 m ribbon is cut into 8 pieces of 70 cm each. The remaining ribbon is <u>_______</u>.", a: "40 cm", opts: ["40 cm", "560 cm", "60 cm", "530 cm"], exp: "6 m = 600 cm. Used = 8 × 70 cm = 560 cm. Remaining = 600 cm - 560 cm = 40 cm." },
+
+  // C. True or False Analysis (5)
+  { cat: "C. True or False (17a)", q: "Maya makes 2500 g of snack mix using 800 g cashews, 350 g raisins, and some almonds. Statement: 'The mass of the raisins and almonds is 1700 g' is <u>_______</u>.", a: "True", opts: ["True", "False"], exp: "Total mix = 2500 g. Subtract cashews (800 g): 2500 g - 800 g = 1700 g (raisins + almonds). So it is True." },
+  { cat: "C. True or False (17b)", q: "Using 800 g cashews and 350 g raisins in 2500 g mix: 'Raisins are 450 g more than cashews' is <u>_______</u>.", a: "False", opts: ["False", "True"], exp: "Raisins (350 g) are LESS than cashews (800 g) by 450 g, not more. So it is False." },
+  { cat: "C. True or False (17c)", q: "In the 2500 g mix (800 g cashews, 350 g raisins, rest almonds): 'The mass of the raisins is 1350 g' is <u>_______</u>.", a: "False", opts: ["False", "True"], exp: "Raisins are 350 g; 1350 g is the mass of the almonds (2500 - 800 - 350 = 1350 g). So it is False." },
+  { cat: "C. True or False (17d)", q: "In the 2500 g mix (800 g cashews, 350 g raisins, rest almonds): 'The mass of the almonds is 1350 g' is <u>_______</u>.", a: "True", opts: ["True", "False"], exp: "2500 g - 800 g - 350 g = 1350 g. So it is True." },
+  { cat: "C. True or False (17e)", q: "In the 2500 g mix (800 g cashews, 350 g raisins, 1350 g almonds): 'Almonds are the most in the snack mix' is <u>_______</u>.", a: "True", opts: ["True", "False"], exp: "Almonds = 1350 g, cashews = 800 g, raisins = 350 g. 1350 g is the greatest amount, so it is True." }
+];
+
+let quizList = [];
+let currentIndex = 0;
+let score = 0;
+let correctCount = 0;
+let wrongCount = 0;
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function restartQuiz() {
+  quizList = shuffleArray(rawQuestions);
+  currentIndex = 0;
+  score = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  document.getElementById("summary-screen").style.display = "none";
+  document.getElementById("quiz-screen").style.display = "block";
+  updateStatus();
+  renderQuestion();
+}
+
+function updateStatus() {
+  document.getElementById("q-counter").textContent = `Question ${Math.min(currentIndex + 1, quizList.length)} of ${quizList.length}`;
+  document.getElementById("score-display").textContent = `Score: ${score} | Correct: ${correctCount} | Wrong: ${wrongCount}`;
+  document.getElementById("progress-bar").style.width = `${(currentIndex / quizList.length) * 100}%`;
+}
+
+function renderQuestion() {
+  const item = quizList[currentIndex];
+  document.getElementById("section-tag").textContent = item.cat;
+  const formattedQ = item.q.replace("<u>_______</u>", `<span class="blank-line" id="blank-slot">_______</span>`);
+  document.getElementById("question-text").innerHTML = formattedQ;
+
+  const feedback = document.getElementById("feedback-box");
+  feedback.className = "feedback-box";
+  feedback.style.display = "none";
+  document.getElementById("next-btn").style.display = "none";
+
+  const grid = document.getElementById("options-grid");
+  grid.innerHTML = "";
+
+  const shuffledOpts = shuffleArray(item.opts);
+  shuffledOpts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.textContent = opt;
+    btn.onclick = () => checkAnswer(btn, opt, item);
+    grid.appendChild(btn);
+  });
+}
+
+function checkAnswer(selectedBtn, selectedVal, item) {
+  const allBtns = document.querySelectorAll(".option-btn");
+  allBtns.forEach(b => {
+    b.disabled = true;
+    if (b.textContent === item.a) b.classList.add("correct");
+  });
+
+  const blankSlot = document.getElementById("blank-slot");
+  const feedback = document.getElementById("feedback-box");
+  blankSlot.textContent = selectedVal;
+
+  if (selectedVal === item.a) {
+    correctCount++;
+    score += 10;
+    blankSlot.classList.add("correct-fill");
+    feedback.className = "feedback-box correct";
+    feedback.innerHTML = `<strong>Correct!</strong> The underline answer is <u>${item.a}</u>.<br>${item.exp}`;
+  } else {
+    wrongCount++;
+    selectedBtn.classList.add("wrong");
+    blankSlot.classList.add("wrong-fill");
+    feedback.className = "feedback-box wrong";
+    feedback.innerHTML = `<strong>Incorrect!</strong> You chose <u>${selectedVal}</u>.<br><strong>Correction:</strong> The right answer is <u>${item.a}</u>.<br><strong>Explanation:</strong> ${item.exp}`;
+  }
+
+  updateStatus();
+  document.getElementById("next-btn").style.display = "inline-block";
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= quizList.length) {
+    showSummary();
+  } else {
+    updateStatus();
+    renderQuestion();
+  }
+}
+
+function showSummary() {
+  document.getElementById("progress-bar").style.width = "100%";
+  document.getElementById("quiz-screen").style.display = "none";
+  document.getElementById("summary-screen").style.display = "block";
+  const pct = Math.round((correctCount / quizList.length) * 100);
+  document.getElementById("final-percent").textContent = `${pct}%`;
+  document.getElementById("final-stats").textContent = `You answered ${correctCount} out of ${quizList.length} questions correctly (${wrongCount} incorrect).`;
+}
+
+restartQuiz();
+</script>
+</body>
+</html>
